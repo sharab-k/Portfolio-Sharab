@@ -54,12 +54,15 @@ const HeroText = ({ position = [0, 0.3, 0] }) => {
     // Pre-allocate Vector3 to avoid per-frame garbage collection
     const worldPosVec = useRef(new THREE.Vector3());
 
-    // Letter positions for ITOM split effect
     const letters = useMemo(() => [
-        { char: 'I', baseX: -0.95, splitDir: -1.6, delay: 0 },
-        { char: 'T', baseX: -0.43, splitDir: -0.6, delay: 0 },
-        { char: 'O', baseX: 0.23, splitDir: 0.6, delay: 0 },
-        { char: 'M', baseX: 0.95, splitDir: 1.8, delay: 0 },
+        { char: 'S', baseX: -1.75, splitDir: -2.0, delay: 0 },
+        { char: 'h', baseX: -1.25, splitDir: -1.4, delay: 0 },
+        { char: 'a', baseX: -0.75, splitDir: -0.8, delay: 0 },
+        { char: 'r', baseX: -0.25, splitDir: -0.3, delay: 0 },
+        { char: 'a', baseX: 0.25, splitDir: 0.3, delay: 0 },
+        { char: 'b', baseX: 0.75, splitDir: 0.8, delay: 0 },
+        { char: '-', baseX: 1.25, splitDir: 1.4, delay: 0 },
+        { char: 'K', baseX: 1.75, splitDir: 2.0, delay: 0 },
     ], []);
 
     // Tagline words for split effect
@@ -130,8 +133,8 @@ const HeroText = ({ position = [0, 0.3, 0] }) => {
     });
 
     return (
-        <group ref={groupRef} position={position} scale={[scale, scale, 1]}>
-            {/* ITOM Letters - Rubik Scribble font with fade-in animation */}
+        <group ref={groupRef} position={position} scale={[scale * 0.7, scale * 0.7, 1]}>
+            {/* Sharab-K Letters - Rubik Scribble font with fade-in animation */}
             {letters.map((letter, i) => (
                 <Text
                     key={letter.char}
