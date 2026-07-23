@@ -5,7 +5,7 @@ import {schemaTypes} from './schemaTypes'
 
 export default defineConfig({
   name: 'default',
-  title: 'portfolio-itom',
+  title: 'portfolio-sharab',
 
   projectId: 'kv5wjjmj',
   dataset: 'production',

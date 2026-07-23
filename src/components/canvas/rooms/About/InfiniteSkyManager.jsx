@@ -229,12 +229,6 @@ const InfiniteSkyManager = ({ scrollProgressRef }) => {
                         scrollProgressRef={scrollProgressRef}
                     />
 
-                    {/* === AWARDS MILESTONE === */}
-                    <AwardsMilestone
-                        z={-(cycleIndex * STORY_CYCLE_LENGTH + 55)}
-                        scrollProgressRef={scrollProgressRef}
-                    />
-
                     {/* === JOURNEY MILESTONE === */}
                     <JourneyMilestone
                         z={-(cycleIndex * STORY_CYCLE_LENGTH + 95)}
@@ -242,7 +236,6 @@ const InfiniteSkyManager = ({ scrollProgressRef }) => {
                     />
 
                     {/* === SKILLS MILESTONE === */}
-
                     <SkillsMilestone
                         z={-(cycleIndex * STORY_CYCLE_LENGTH + 135)}
                         scrollProgressRef={scrollProgressRef}
@@ -365,7 +358,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 anchorY="middle"
                 font="/fonts/CabinSketch-Regular.ttf"
             >
-                (Sharab-K)
+                (Creative Developer)
             </Text>
 
             {/* Avatar on cloud - floating + spreads up-left */}

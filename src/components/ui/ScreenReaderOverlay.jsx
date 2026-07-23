@@ -26,11 +26,11 @@ const ScreenReaderOverlay = () => {
 
             {/* Main accessible navigation */}
             <nav id="sr-main-nav" className="sr-only" aria-label="Portfolio rooms">
-                <h1>Sharab-K — Creative Developer Portfolio</h1>
+                <h1>Sharab Khan — Creative Developer Portfolio</h1>
                 <h2>Portfolio Navigation</h2>
 
                 {!hasEntered && (
-                    <p>Welcome to Sharab-K's interactive 3D portfolio. Click or press Enter on the doors to enter.</p>
+                    <p>Welcome to Sharab Khan's interactive 3D portfolio. Click or press Enter on the doors to enter.</p>
                 )}
 
                 {hasEntered && !isInRoom && (
@@ -77,7 +77,7 @@ const ScreenReaderOverlay = () => {
                         {currentRoom === 'about' && (
                             <div aria-label="About room content">
                                 <h3>About Me</h3>
-                                <p>This room contains my personal story, awards, journey milestones, and technology skills displayed as interactive balloons.</p>
+                                <p>This room contains my personal story, journey milestones, and technology skills displayed as interactive balloons.</p>
                                 
                                 {awards && (
                                     <section>

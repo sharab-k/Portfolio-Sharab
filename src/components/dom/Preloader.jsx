@@ -209,12 +209,12 @@ const Preloader = ({ onComplete, ready }) => {
   useEffect(() => {
     let newTarget = 0;
     if (active) {
-      newTarget = (realProgress / 100) * 85;
+      newTarget = (realProgress / 100) * 95;
     } else {
       if (ready) {
         newTarget = 100;
       } else {
-        newTarget = 90;
+        newTarget = 98;
       }
     }
 
@@ -250,16 +250,16 @@ const Preloader = ({ onComplete, ready }) => {
 
   useEffect(() => {
     const distance = targetProgress - displayProgressRef.current;
-    let duration = 0.5;
+    let duration = 0.25;
 
     if (distance > 60) {
-      duration = 1.5;
+      duration = 0.5;
     } else if (distance > 30) {
-      duration = 1.0;
+      duration = 0.35;
     } else if (distance > 10) {
-      duration = 0.6;
+      duration = 0.2;
     } else if (distance > 0) {
-      duration = 0.4;
+      duration = 0.12;
     }
 
     gsap.to(trackerRef.current, {
@@ -313,41 +313,33 @@ const Preloader = ({ onComplete, ready }) => {
     const tl = gsap.timeline({
       onComplete: () => {
         setIsDone(true);
-        
-        const exitEnd = performance.now();
-        const totalDuration = ((exitEnd - loadStartTime.current) / 1000).toFixed(2);
-        // console.group("⏱️ Portfolio Loading Performance");
-        // console.log(`- Start: %c${loadStartTime.current.toFixed(0)}ms`, "color: #888");
-        // console.log(`- Total Duration: %c${totalDuration}s`, "color: #00ff00; font-weight: bold;");
-        // console.groupEnd();
-        
         onComplete?.();
       }
     });
 
     // 1. Quick pause before tear
-    tl.to({}, { duration: 0.1 });
+    tl.to({}, { duration: 0.05 });
 
-    // 2. Tear Apart
+    // 2. Tear Apart (Fast, crisp paper tear opening)
     tl.to(leftHalfRef.current, {
       xPercent: -100,
       rotation: -2,
-      duration: 1.8,
+      duration: 0.8,
       ease: "power3.inOut"
     }, 'tear');
 
     tl.to(rightHalfRef.current, {
       xPercent: 100,
       rotation: 2,
-      duration: 1.8,
+      duration: 0.8,
       ease: "power3.inOut"
     }, 'tear');
 
     // 3. Fade container
     tl.to(containerRef.current, {
       opacity: 0,
-      duration: 0.5
-    }, '-=0.5');
+      duration: 0.3
+    }, '-=0.3');
   };
 
   if (isDone) return null;

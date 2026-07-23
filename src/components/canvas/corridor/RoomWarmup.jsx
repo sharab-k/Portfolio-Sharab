@@ -37,7 +37,7 @@ const RoomWarmup = ({ onWarmupComplete, isLowTier }) => {
         frameCount.current++;
 
         // For low tier, we skip warmup, but still wait 1 frame for entrance to mount
-        const targetFrames = isLowTier ? 1 : 3;
+        const targetFrames = isLowTier ? 1 : 2;
 
         if (frameCount.current >= targetFrames) {
             completeFired.current = true;

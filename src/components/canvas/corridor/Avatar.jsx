@@ -114,9 +114,10 @@ const Avatar = ({ position = [10, -20, 30] }) => {
             // Zabezpieczenie przed błędem indeksu (nie schodzimy poniżej 0)
             const safeIndex = Math.max(0, Math.min(TOTAL_FRAMES - 1, currentFrame.current));
 
-            // Aplikacja tekstury
-            meshRef.current.material.map = textures[safeIndex];
-            meshRef.current.material.needsUpdate = true;
+            // Aplikacja tekstury (smooth GPU uniform update without shader recompilation)
+            if (meshRef.current?.material && textures[safeIndex]) {
+                meshRef.current.material.map = textures[safeIndex];
+            }
         }
     });
 
@@ -124,7 +125,9 @@ const Avatar = ({ position = [10, -20, 30] }) => {
         <group ref={groupRef} position={position}>
             <mesh ref={meshRef}>
                 <planeGeometry args={[dimensions.width, dimensions.height]} />
-                <meshBasicMaterial color="#ffffff"
+                <meshBasicMaterial
+                    map={textures[0]}
+                    color="#ffffff"
                     transparent={true}
                     side={THREE.DoubleSide}
                     depthWrite={false}

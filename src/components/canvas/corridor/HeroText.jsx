@@ -14,7 +14,7 @@ let hasPlayedDrawAnimation = false;
  * HeroText Component - Hand-drawn Style with Sketch Fonts
  * 
  * WOW Effects for Awwwards SOTD:
- * - ITOM in Rubik Scribble font (splits into letters during scroll)
+ * - Sharab Khan in Rubik Scribble font (splits into letters during scroll)
  * - Creative developer in Cabin Sketch font (also splits)
  * - Floating micro-animations
  * - Parallax split effect
@@ -55,14 +55,16 @@ const HeroText = ({ position = [0, 0.3, 0] }) => {
     const worldPosVec = useRef(new THREE.Vector3());
 
     const letters = useMemo(() => [
-        { char: 'S', baseX: -1.75, splitDir: -2.0, delay: 0 },
-        { char: 'h', baseX: -1.25, splitDir: -1.4, delay: 0 },
-        { char: 'a', baseX: -0.75, splitDir: -0.8, delay: 0 },
-        { char: 'r', baseX: -0.25, splitDir: -0.3, delay: 0 },
-        { char: 'a', baseX: 0.25, splitDir: 0.3, delay: 0 },
-        { char: 'b', baseX: 0.75, splitDir: 0.8, delay: 0 },
-        { char: '-', baseX: 1.25, splitDir: 1.4, delay: 0 },
-        { char: 'K', baseX: 1.75, splitDir: 2.0, delay: 0 },
+        { char: 'S', baseX: -2.25, splitDir: -2.5, delay: 0 },
+        { char: 'h', baseX: -1.75, splitDir: -2.0, delay: 0 },
+        { char: 'a', baseX: -1.25, splitDir: -1.5, delay: 0 },
+        { char: 'r', baseX: -0.75, splitDir: -1.0, delay: 0 },
+        { char: 'a', baseX: -0.25, splitDir: -0.5, delay: 0 },
+        { char: 'b', baseX: 0.25, splitDir: 0.0, delay: 0 },
+        { char: 'K', baseX: 0.95, splitDir: 0.5, delay: 0 },
+        { char: 'h', baseX: 1.45, splitDir: 1.0, delay: 0 },
+        { char: 'a', baseX: 1.95, splitDir: 1.5, delay: 0 },
+        { char: 'n', baseX: 2.45, splitDir: 2.0, delay: 0 },
     ], []);
 
     // Tagline words for split effect
@@ -100,7 +102,7 @@ const HeroText = ({ position = [0, 0.3, 0] }) => {
 
         splitAmount.current = THREE.MathUtils.lerp(splitAmount.current, targetSplit.current, 0.08);
 
-        // Apply split to each letter of ITOM
+        // Apply split to each letter of Sharab Khan
         letterRefs.current.forEach((ref, i) => {
             if (ref) {
                 // Ensure opacity is 1
@@ -134,7 +136,7 @@ const HeroText = ({ position = [0, 0.3, 0] }) => {
 
     return (
         <group ref={groupRef} position={position} scale={[scale * 0.7, scale * 0.7, 1]}>
-            {/* Sharab-K Letters - Rubik Scribble font with fade-in animation */}
+            {/* Sharab Khan Letters - Rubik Scribble font with fade-in animation */}
             {letters.map((letter, i) => (
                 <Text
                     key={letter.char}
